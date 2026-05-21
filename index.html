@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Austrasia — AsiaFortress Highlander</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:#0c0c0b;
+  min-height:100vh;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:2rem 1rem;
+}
+:root{
+  --af-orange:#E8621A;
+  --af-dark:#111110;
+  --af-surface:#1a1917;
+  --af-border:#2e2c28;
+  --af-text:#e8e4d8;
+  --af-muted:#8a8474;
+  --af-gold:#c9a84c;
+}
+.page{
+  font-family:'Barlow',sans-serif;
+  background:var(--af-dark);
+  color:var(--af-text);
+  width:100%;
+  max-width:780px;
+  position:relative;
+  overflow:hidden;
+  border:0.5px solid var(--af-border);
+}
+.scanlines{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.08) 2px,rgba(0,0,0,0.08) 4px);
+  pointer-events:none;z-index:0;
+}
+.content{position:relative;z-index:1;}
+
+.header{
+  padding:2.5rem 2rem 1.5rem;
+  display:flex;align-items:flex-end;gap:1.5rem;
+  border-bottom:2px solid var(--af-orange);
+}
+.logo-block{flex:1;}
+.tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;color:var(--af-orange);
+  letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:0.4rem;
+}
+.team-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:64px;line-height:1;
+  color:var(--af-text);
+  letter-spacing:0.04em;
+}
+.team-name span{color:var(--af-orange);}
+.format-badge{
+  display:inline-block;
+  background:var(--af-orange);
+  color:#fff;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:0.15em;
+  padding:4px 12px;
+  margin-top:0.5rem;
+}
+.stat-cluster{
+  display:flex;gap:2rem;padding-bottom:0.5rem;
+}
+.stat{text-align:right;}
+.stat-val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;color:var(--af-gold);
+  line-height:1;
+}
+.stat-lbl{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;color:var(--af-muted);
+  letter-spacing:0.1em;text-transform:uppercase;
+}
+
+.section{padding:1.75rem 2rem;}
+.section-header{
+  display:flex;align-items:center;gap:0.75rem;
+  margin-bottom:1.25rem;
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:0.08em;
+  color:var(--af-text);
+}
+.section-line{flex:1;height:1px;background:var(--af-border);}
+
+.history-grid{display:flex;flex-direction:column;gap:0.75rem;}
+.history-item{
+  display:flex;align-items:center;gap:1rem;
+  background:var(--af-surface);
+  border:0.5px solid var(--af-border);
+  border-left:3px solid var(--af-orange);
+  padding:0.9rem 1.1rem;
+}
+.history-item.pending{border-left-color:var(--af-muted);}
+.history-season{
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;color:var(--af-muted);
+  min-width:90px;
+}
+.history-event{
+  flex:1;
+  font-size:14px;font-weight:500;
+  color:var(--af-text);
+}
+.history-result{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:0.05em;
+}
+.result-1st{color:var(--af-gold);}
+.result-tbd{color:var(--af-muted);}
+
+.divider{height:1px;background:var(--af-border);margin:0 2rem;}
+
+.roster-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:0.6rem;
+}
+.player-card{
+  background:var(--af-surface);
+  border:0.5px solid var(--af-border);
+  padding:0.85rem 1rem;
+  display:flex;align-items:center;gap:0.75rem;
+  transition:border-color 0.15s;
+}
+.player-card:hover{border-color:var(--af-orange);}
+.class-icon{
+  width:34px;height:34px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;font-weight:700;letter-spacing:0.05em;
+  flex-shrink:0;
+}
+.scout .class-icon{background:#1d2e1a;color:#5fc45c;}
+.soldier .class-icon{background:#2e1e1a;color:#e05c3a;}
+.pyro .class-icon{background:#2e221a;color:#e07a3a;}
+.demo .class-icon{background:#1e1a2e;color:#7a5ce0;}
+.heavy .class-icon{background:#2e1a1a;color:#e03a3a;}
+.engi .class-icon{background:#2e2a1a;color:#e0c03a;}
+.medic .class-icon{background:#1a2a2e;color:#3ab8e0;}
+.sniper .class-icon{background:#1a2e22;color:#3ae07a;}
+.spy .class-icon{background:#281a2e;color:#c03ae0;}
+
+.player-class{
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;color:var(--af-muted);
+  letter-spacing:0.12em;text-transform:uppercase;
+}
+.player-name{
+  font-size:14px;font-weight:600;
+  color:var(--af-text);
+  margin-top:1px;
+}
+
+.footer{
+  padding:1.25rem 2rem;
+  border-top:1px solid var(--af-border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-brand{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;color:var(--af-muted);
+  letter-spacing:0.12em;
+}
+.footer-status{
+  display:flex;align-items:center;gap:0.5rem;
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;color:var(--af-muted);
+}
+.dot{width:6px;height:6px;border-radius:50%;background:#3ae07a;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="scanlines"></div>
+  <div class="content">
+
+    <div class="header">
+      <div class="logo-block">
+        <div class="tag">AsiaFortress // Team Profile</div>
+        <div class="team-name"><span>Austr</span>asia</div>
+        <div class="format-badge">Highlander · 9v9</div>
+      </div>
+      <div class="stat-cluster">
+        <div class="stat">
+          <div class="stat-val">1</div>
+          <div class="stat-lbl">Championships</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">9</div>
+          <div class="stat-lbl">Active Roster</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">History</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="history-grid">
+        <div class="history-item">
+          <div class="history-season">Winter 2024</div>
+          <div class="history-event">AsiaFortress Winter 2024</div>
+          <div class="history-result result-1st">🥇 1st Place</div>
+        </div>
+        <div class="history-item pending">
+          <div class="history-season">Summer 2026</div>
+          <div class="history-event">AsiaFortress Summer 2026</div>
+          <div class="history-result result-tbd">TBD</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Active Roster</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="roster-grid">
+        <div class="player-card scout">
+          <div class="class-icon">SCT</div>
+          <div class="player-info">
+            <div class="player-class">Scout</div>
+            <div class="player-name">kaldoz</div>
+          </div>
+        </div>
+        <div class="player-card soldier">
+          <div class="class-icon">SOL</div>
+          <div class="player-info">
+            <div class="player-class">Soldier</div>
+            <div class="player-name">sarkreez</div>
+          </div>
+        </div>
+        <div class="player-card pyro">
+          <div class="class-icon">PYR</div>
+          <div class="player-info">
+            <div class="player-class">Pyro</div>
+            <div class="player-name">CH</div>
+          </div>
+        </div>
+        <div class="player-card demo">
+          <div class="class-icon">DEM</div>
+          <div class="player-info">
+            <div class="player-class">Demoman</div>
+            <div class="player-name">crs</div>
+          </div>
+        </div>
+        <div class="player-card heavy">
+          <div class="class-icon">HVY</div>
+          <div class="player-info">
+            <div class="player-class">Heavy</div>
+            <div class="player-name">Nebula</div>
+          </div>
+        </div>
+        <div class="player-card engi">
+          <div class="class-icon">ENG</div>
+          <div class="player-info">
+            <div class="player-class">Engineer</div>
+            <div class="player-name">surge</div>
+          </div>
+        </div>
+        <div class="player-card medic">
+          <div class="class-icon">MED</div>
+          <div class="player-info">
+            <div class="player-class">Medic</div>
+            <div class="player-name">effixion</div>
+          </div>
+        </div>
+        <div class="player-card sniper">
+          <div class="class-icon">SNP</div>
+          <div class="player-info">
+            <div class="player-class">Sniper</div>
+            <div class="player-name">mazz</div>
+          </div>
+        </div>
+        <div class="player-card spy">
+          <div class="class-icon">SPY</div>
+          <div class="player-info">
+            <div class="player-class">Spy</div>
+            <div class="player-name">zenny</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-brand">ASIAFORTRESS // HIGHLANDER DIVISION</div>
+      <div class="footer-status">
+        <div class="dot"></div>
+        Season Active
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
